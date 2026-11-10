@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible{outline:1px dotted currentColor;outline-off
 .path .icon{width:15px;height:15px}
 .workarea{display:grid;grid-template-columns:173px minmax(0,1fr);flex:1;min-height:0;background:white;border:2px solid;border-color:#808080 #fff #fff #808080;overflow:auto}
 .sidebar{background:linear-gradient(145deg,#e7eff9,#fff 65%);border-right:1px solid #d3d8e0;padding:18px 12px}
-.sidebar>.icon{width:42px;height:42px}
+.preview-image .icon{width:42px;height:42px}.preview-image[href]:hover{outline:1px dotted currentColor;outline-offset:2px}
 .sidebar h1{font-size:21px;margin:10px 0 8px;letter-spacing:-.07em}
 .colorbar{height:2px;background:linear-gradient(90deg,#f93329 25%,#82b119 25% 50%,#316fc2 50% 75%,#ecbd20 75%)}
 .sidebar p{line-height:1.5;color:#333}
@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible{outline:1px dotted currentColor;outline-off
 }
 /* XP link cursor. */
 @media(pointer:fine){
-  button:not(:disabled),a[href]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2221%22%20height=%2225%22%20viewBox=%220%200%2021%2025%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23171717%22%20d=%22M6%201h3v1h1v5h2v1h3v1h2v1h1v1h1v7h-1v3h-1v3H6v-3H5v-2H4v-2H3v-2H2v-1H1v-4h4V2h1z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M6%202h3v9h1V8h2v3h1V9h2v3h1v-2h1v1h1v7h-1v3h-1v2H7v-2H6v-2H5v-2H4v-2H3v-1H2v-3h3v1h1v3h1V2z%22/%3E%3C/svg%3E") 7 1,pointer}
+  .window:not(.max) .titlebar,button:not(:disabled),a[href]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2221%22%20height=%2225%22%20viewBox=%220%200%2021%2025%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23171717%22%20d=%22M6%201h3v1h1v5h2v1h3v1h2v1h1v1h1v7h-1v3h-1v3H6v-3H5v-2H4v-2H3v-2H2v-1H1v-4h4V2h1z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M6%202h3v9h1V8h2v3h1V9h2v3h1v-2h1v1h1v7h-1v3h-1v2H7v-2H6v-2H5v-2H4v-2H3v-1H2v-3h3v1h1v3h1V2z%22/%3E%3C/svg%3E") 7 1,pointer}
 }
 
 .terminal{flex:1;min-height:0;margin-top:4px;padding:12px;overflow:auto;cursor:text;background:#171b19;color:#c9e9b7;border:2px solid;border-color:#666 #dadada #dadada #666;line-height:1.55}
@@ -124,3 +124,57 @@ button:focus-visible,a:focus-visible{outline:1px dotted currentColor;outline-off
 .terminal-caret{position:absolute;left:calc(13ch + .6em);width:.65em;height:1em;top:.22em;background:#b7e2a8;pointer-events:none;display:none}
 .terminal-line input:focus:placeholder-shown{caret-color:transparent}
 .terminal-line input:focus:placeholder-shown + .terminal-caret{display:block}
+
+.sound-toggle{height:29px;padding:0 4px;flex:none}
+.sound-toggle .icon{width:20px;height:20px}
+.sound-toggle[aria-pressed=true]{--sound-waves:1;--sound-slash:0}
+.otter{touch-action:manipulation}
+.otter-postcard{display:block;width:min(100%,245px);padding:5px 12px;margin-bottom:8px;border:1px solid #9cbbb3;background:#e1efea;--water:#6c9c9f}
+.otter-postcard svg{display:block;width:100%;height:auto;overflow:visible}
+[data-theme=dark] .otter-postcard{background:#233b42;border-color:#60838a;--water:#83adb0}
+
+.photo-header{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #958a96;margin-bottom:14px}
+.photo-header>.icon{width:38px;height:38px}
+.photo-header h1{margin:0 0 3px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.photo-grid a{display:block;min-width:0;aspect-ratio:1;overflow:hidden;background:#ece0dd}
+.photo-grid a:is(:hover,:focus-visible){outline:2px solid #a26184;outline-offset:-2px}
+.photo-grid :is(.icon,img){display:block;width:100%;height:100%;object-fit:cover}
+.post-image{display:block;width:100%;height:auto;margin:10px 0}
+.post-image.icon{width:min(100%,240px);aspect-ratio:1;background:#ece0dd}
+.post-source{display:inline-block;margin:6px 0 0 10px}
+.preview-image img{width:100%;height:auto;display:block;margin-bottom:4px}
+.photo-content h2{font-size:18px;margin:10px 0 5px}
+[data-theme=dark] :is(.photo-grid .icon,.post-image){background:#44404c}
+@media(max-width:420px){.photo-grid{gap:3px}}
+
+.instagram-window.active .titlebar{background:linear-gradient(90deg,#913fc5,#cc58b0)}
+.photo-app{min-height:0;flex:1;display:flex;flex-direction:column;background:var(--chrome)}
+.photo-app .photo-header{justify-content:space-between;margin:0;padding:12px 10px 9px;border-bottom:1px solid #85818a}
+.photo-app .photo-header h1{margin:0;font:bold italic clamp(24px,6vw,41px)/1.06 "Snell Roundhand","Brush Script MT","Apple Chancery",cursive;letter-spacing:-.045em}
+.photo-tool{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:33px;min-height:33px;padding:4px 6px;color:inherit;text-decoration:none}
+.photo-tool .icon{width:19px;height:19px}
+.photo-app .photo-wall{margin:0;border:0;padding:12px 10px;background:var(--chrome)}
+.photo-profile{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px 16px;padding-bottom:14px}
+.photo-avatar{display:grid;place-items:center;width:64px;height:64px;border:2px solid #a95396;border-radius:50%;background:linear-gradient(135deg,#bcd7cf,#f3c5cf)}
+.photo-avatar .icon{width:42px;height:42px}
+.photo-stats{display:flex;gap:16px;text-align:center;font-size:11px}
+.photo-stats strong{display:block;font-size:17px}
+.photo-bio{grid-column:1/-1;line-height:1.4}
+.photo-bio span{font-size:11px}
+.photo-app .photo-grid{gap:7px}
+.photo-grid a{box-shadow:0 0 0 1px #77717a}
+.photo-nav{display:flex;justify-content:space-around;gap:5px;padding:7px 5px;border-top:1px solid #fff;box-shadow:0 -1px #85818a}
+.photo-nav .photo-tool{flex:1;font-size:11px;text-align:center}
+.photo-nav .photo-tool span{font-size:19px;line-height:1}
+.photo-nav [aria-current=page]{background:#eee;box-shadow:inset 1px 1px #777,inset -1px -1px white}
+.photo-author{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-weight:bold}
+.photo-author .icon{border-radius:50%;background:#e7c3d0;padding:2px}
+.photo-app .post-image{box-shadow:0 0 0 1px #69636c}
+[data-theme=dark] .photo-app .photo-wall{background:var(--chrome)}
+[data-theme=dark] .photo-nav{border-top-color:#777680}
+[data-theme=dark] .photo-nav [aria-current=page]{background:#605767}
+
+.tok-media{margin:12px 0}
+.tok-media :is(video,img){display:block;width:100%;height:auto;background:#191919}
+.tok-media figcaption{font-size:11px;margin-top:5px}

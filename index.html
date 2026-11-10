@@ -6,8 +6,8 @@
 <meta name="description" content="Danning Hao’s interactive desktop portfolio.">
 <meta name="theme-color" content="#f4efe3">
 <title>Danning Hao — Portfolio</title>
-<link rel="stylesheet" href="desktop.css?v=win98-2">
-<script src="desktop.js?v=win98-2" defer></script>
+<link rel="stylesheet" href="desktop.css?v=win98-10">
+<script src="desktop.js?v=win98-10" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -21,10 +21,15 @@
 <symbol id="preview-asl" viewBox="0 0 32 32"><path fill="#30384f" d="M2 2h28v28H2z"/><path fill="#efbc83" d="M8 17h3v3h2V8h3v7h2V5h3v10h2V9h3v13h-2v4H13v-3h-2v-3H8z"/><path fill="#fff4c0" d="M13 8h2v2h-2zm5-3h2v2h-2zm5 4h2v2h-2z"/></symbol>
 <symbol id="preview-furry" viewBox="0 0 32 32"><path fill="#29243f" d="M2 2h28v28H2z"/><path fill="#8ddcea" d="M6 17h3v8H6zm6-8h3v16h-3z"/><path fill="#e4a0ed" d="M18 13h3v12h-3zm6-7h3v19h-3z"/></symbol>
 <symbol id="preview-pet-adopter" viewBox="0 0 32 32"><path fill="#f5dcbd" d="M2 2h28v28H2z"/><path fill="#9a6751" d="M6 12h4v5H6zm5-5h4v6h-4zm6 0h4v6h-4zm5 5h4v5h-4zm-10 5h8v3h3v5H9v-5h3z"/></symbol>
+<symbol id="speaker" viewBox="0 0 32 32"><path fill="#302e2b" d="M3 11h7l8-6v22l-8-6H3z"/><path fill="#e9d9b9" d="M5 13h5l6-4v14l-6-4H5z"/><path opacity="var(--sound-waves, 0)" fill="none" stroke="currentColor" stroke-width="2" d="M21 12q5 4 0 8m3-11q9 7 0 14"/><path opacity="var(--sound-slash, 1)" stroke="#a34848" stroke-width="2" d="m21 12 8 8m0-8-8 8"/></symbol>
+<symbol id="shell" viewBox="0 0 32 32"><path fill="#69514e" d="M3 11h2V8h4V6h14v2h4v3h2v7h-3v3h-4v4H10v-4H6v-3H3z"/><path fill="#efd0ad" d="M5 11h4V8h14v3h4v7h-3v3h-4v2h-8v-2H8v-3H5z"/><path fill="#b98e77" d="M9 11h2v4h2v5h-2v-4H9zm6-2h2v11h-2zm6 2h2v5h-2v4h-2v-5h2z"/></symbol>
+<symbol id="instagram" viewBox="0 0 32 32"><path fill="#78476c" d="M7 3h18v2h4v4h1v14h-1v4h-4v2H7v-2H3v-4H2V9h1V5h4z"/><path fill="#dc7798" d="M7 5h18v2h3v18h-3v2H7v-2H4V7h3z"/><path fill="#fff1e3" d="M9 8h14v2h2v12h-2v2H9v-2H7V10h2zm0 2v12h14V10zm4 2h6v2h2v4h-2v2h-6v-2h-2v-4h2zm0 2v4h6v-4zm7-3h2v2h-2z" fill-rule="evenodd"/></symbol>
+<symbol id="preview-evening" viewBox="0 0 32 32"><path fill="#514466" d="M0 0h32v32H0z"/><path fill="#b58091" d="M0 15h32v17H0z"/><path fill="#ffd0a2" d="M12 7h7v2h2v7h-2v2h-7v-2h-2V9h2z"/><path fill="#514a65" d="M0 19h6v-2h4v3h9v-2h8v-2h5v16H0z"/><path fill="#dfa4a5" d="M4 23h11v1H4zm14 3h11v1H18zM7 29h16v1H7z"/></symbol>
+<symbol id="preview-desk-note" viewBox="0 0 32 32"><path fill="#bca58a" d="M0 0h32v32H0z"/><path fill="#fff0ce" d="M7 4h16v24H7z"/><path fill="#a77f74" d="M10 10h9v1h-9zm0 4h10v1H10zm0 4h7v1h-7z"/><path fill="#70634c" d="M21 23h2v-3h2v-3h2v-3h2v3h-2v3h-2v3h-2v2h-2z"/></symbol>
 <symbol id="flag" viewBox="0 0 32 32"><path fill="#f33d25" d="m5 5 11-3-2 11-11 3z"/><path fill="#7baa20" d="m18 2 11 4-2 10-11-3z"/><path fill="#3a78cb" d="m3 18 11-3-2 11-11 3z"/><path fill="#ffbf23" d="m16 15 11 3-2 11-11-3z"/></symbol>
 </svg>
 <main class="desktop" id="desktop" aria-label="Portfolio desktop">
-<button class="otter" id="otter" type="button" aria-label="Make ripples around the sea otter">
+<button class="otter" id="otter" type="button" aria-label="Sea otter. Click to make ripples, double-click or press Enter to open Otter’s Desk">
 <svg viewBox="-8 -2 70 36" aria-hidden="true">
 <g fill="none" stroke="var(--water)" stroke-width=".42">
 <ellipse class="otter-ripple" cx="27" cy="24" rx="25" ry="5"/>
@@ -44,6 +49,7 @@
 <button class="shortcut" data-open="about"><svg class="icon" aria-hidden="true"><use href="#note"/></svg><span>About Me.txt</span></button>
 <button class="shortcut" data-open="contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>Contact</span></button>
 <button class="shortcut" data-open="terminal"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg><span>Terminal</span></button>
+<button class="shortcut" data-open="instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg><span>Instagram</span></button>
 </nav>
 <div class="popup bevel" id="popup" hidden></div>
 </main>
@@ -51,6 +57,7 @@
 <button class="start raised" id="start" aria-controls="start-menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Start</button>
 <div class="tasks" id="tasks" aria-label="Open windows"></div>
 <button class="raised" id="show-desktop" aria-label="Show desktop" title="Show desktop" style="height:29px;padding:0 6px">▣</button>
+<button class="raised sound-toggle" id="sound-toggle" type="button" aria-label="Sound effects" aria-pressed="false" title="Sound effects off"><svg class="icon" aria-hidden="true"><use href="#speaker"/></svg></button>
 <time class="clock sunken" id="clock"></time>
 <div class="start-menu bevel" id="start-menu" hidden>
 <div class="start-rail" aria-hidden="true">Danning Hao 98</div>
@@ -59,6 +66,7 @@
 <button data-open="about"><svg class="icon" aria-hidden="true"><use href="#note"/></svg>About Me.txt</button>
 <button data-open="contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact</button>
 <button data-open="terminal"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Terminal</button>
+<button data-open="instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</button>
 <hr>
 <button data-open="settings"><svg class="icon" aria-hidden="true"><use href="#computer"/></svg>Display Properties</button>
 <button data-toggle-theme aria-pressed="false">Dark mode</button>
@@ -76,24 +84,73 @@
 <div class="toolbar"><button class="raised" data-open="computer">← Up</button><span class="spacer"></span><button class="raised" data-view="icons" aria-pressed="true">▦ Icons</button><button class="raised" data-view="list" aria-pressed="false">☰ List</button></div>
 <div class="address"><span>Address</span><div class="path sunken"></div></div>
 <div class="workarea">
-<aside class="sidebar"><svg class="icon" aria-hidden="true"><use/></svg><h1></h1><div class="colorbar"></div><p aria-live="polite"></p><button type="button" class="raised preview-open" hidden>Open project</button></aside>
+<aside class="sidebar"><a class="preview-image" data-photo-route aria-label="View project photo post"><svg class="icon" aria-hidden="true"><use/></svg><img alt="" hidden></a><h1></h1><div class="colorbar"></div><p aria-live="polite"></p><button type="button" class="raised preview-open" hidden>Open project</button></aside>
 <div class="files"><span class="label"></span><div class="file-grid"></div></div>
 </div>
 <div class="statusbar"><span class="sunken"></span><span class="sunken">Local portfolio</span></div>
 </template>
 <template id="about-doc"><div class="menubar" aria-label="Notepad commands"><button data-menu="file" aria-expanded="false"><u>F</u>ile</button><button data-menu="edit" aria-expanded="false"><u>E</u>dit</button><button data-menu="view" aria-expanded="false"><u>V</u>iew</button></div><div class="document notepad"><h1>Hey, I'm Danning Hao</h1><p>Here's an index of my digital projects, visual systems, and small random stuffs.</p><p>Find out more on my github: <a href="https://github.com/hhdning21">hhdning21</a>!</p></div></template>
 <template id="contact-doc"><div class="document"><h1>say hello to me at:</h1><p><a href="mailto:hhdning21@gmail.com">hhdning21@gmail.com</a></p></div></template>
+<template id="instagram-doc">
+<div class="photo-app">
+<header class="photo-header">
+<a class="raised photo-tool" data-photo-route href="#instagram" aria-label="All posts" title="All posts"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg></a>
+<h1>Instagram</h1>
+<button class="raised photo-tool" data-open="work" aria-label="Open Selected Project" title="Open Selected Project"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg></button>
+</header>
+<div class="document photo-wall">
+<section class="photo-profile" aria-label="Danning Hao">
+<div class="photo-avatar"><svg class="icon" aria-hidden="true"><use href="#shell"/></svg></div>
+<div class="photo-stats"><span><strong>9</strong> Posts</span><span><strong>5</strong> Projects</span></div>
+<div class="photo-bio"><strong>@hhdning21</strong><br><span>Pixel sketches &amp; project snapshots.</span></div>
+</section>
+<div class="photo-content"></div>
+</div>
+<nav class="photo-nav" aria-label="Instagram views">
+<a class="raised photo-tool" data-photo-route href="#instagram"><span aria-hidden="true">⌂</span> All posts</a>
+<a class="raised photo-tool" data-photo-route href="#instagram-projects"><span aria-hidden="true">▦</span> Projects</a>
+<button class="raised photo-tool" data-open="about"><svg class="icon" aria-hidden="true"><use href="#shell"/></svg> About me</button>
+</nav>
+</div>
+</template>
+<template id="otter-desk-doc">
+<div class="document otter-desk">
+<p><small>FIELD NOTES / 01</small></p>
+<h1>Otter’s Desk</h1>
+<p>A little corner for pixel sketches and desktop experiments.</p>
+<button class="otter-postcard" type="button" data-splash aria-label="Make ripples on the pixel postcard"></button>
+<p><small>TIDE POOL · Click the postcard to make ripples.</small></p>
+</div>
+</template>
 <template id="terminal-doc">
 <div class="terminal">
 <div class="terminal-log" role="log" aria-label="Terminal output"><div>PORTFOLIO COMMAND PROMPT<br>Type help to see available commands.</div></div>
 <form class="terminal-line"><span aria-hidden="true">C:\Portfolio&gt;</span><input type="text" aria-label="Terminal command" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="160"><span class="terminal-caret" aria-hidden="true"></span></form>
 </div>
 </template>
-<template id="help-doc"><div class="document"><h1>Desktop Help</h1><p>Click or tap an icon to open it. Drag a title bar to move a window, or double-click it to maximize or restore it.</p><p>Use the taskbar to switch between windows. In Selected Project, switch between Icons and List to browse the same files.</p><p>Right-click the wallpaper or use Start to open Display Properties.</p></div></template>
+<template id="help-doc"><div class="document"><h1>Desktop Help</h1><p>Click or tap an icon to open it. Drag a title bar to move a window, or double-click it to maximize or restore it.</p><p>Use the taskbar to switch between windows. In Selected Project, switch between Icons and List to browse the same files.</p><p>Right-click the wallpaper or use Start to open Display Properties. Double-click or double-tap the sea otter to open its desk.</p></div></template>
 <template id="settings-doc"><div class="document"><h1>Display Properties</h1><p>Color mode</p><div class="settings"><button class="raised" data-theme="light" aria-pressed="true">Light</button><button class="raised" data-theme="dark" aria-pressed="false">Dark</button></div></div></template>
-<template id="nearby-doc"><div class="document"><p><small>PROJECT 01 / CAMPUS DISCOVERY</small></p><h3>What’s Near Me</h3><p>A location-based web app for UBC students to find nearby restaurants, study spots, and campus resources.</p><p><small>Next.js · OpenStreetMap · Tailwind CSS</small></p><p><a class="raised launch" href="https://whats-near-me.vercel.app/">Launch ↗</a> <a href="https://github.com/hhdning21/whats-near-me">View source on GitHub ↗</a></p></div></template>
-<template id="asl-doc"><div class="document"><p><small>PROJECT 02 / COMPUTER VISION</small></p><h3>ASL Translator</h3><p>A webcam-based experiment that recognizes American Sign Language gestures using MediaPipe hand landmarks and a random forest classifier.</p><p><small>Python · MediaPipe · scikit-learn</small></p><p><a href="https://github.com/hhdning21/ASL-translator">View source on GitHub ↗</a></p></div></template>
-<template id="furry-doc"><div class="document"><p><small>PROJECT 03 / AUDIO &amp; INTERACTION</small></p><h3>Furry Sound</h3><p>A music visualizer and four-lane rhythm game with visual beat cues, a high-contrast mode, and keyboard or touch controls.</p><p><small>JavaScript · Web Audio API</small></p><p><a class="raised launch" href="https://www.furrysound.tech/">Play ↗</a> <a href="https://github.com/hhdning21/furry-sound">View source on GitHub ↗</a></p></div></template>
-<template id="pet-adopter-doc"><div class="document"><p><small>PROJECT 04 / DESKTOP APP</small></p><h3>Pet Adaptation App</h3><p>A Java desktop app for browsing pets available for adoption, submitting applications, and reporting stray animals. Adopters can record their pets’ stories, and the app saves data locally as JSON.</p><p><small>Java · JSON</small></p><p><a href="https://github.com/hhdning21/pet_adoption_app">View source on GitHub ↗</a></p></div></template>
+<template id="nearby-doc"><div class="document"><p><small>PROJECT 01 / CAMPUS DISCOVERY</small></p><h3>What’s Near Me</h3><p>A location-based web app for UBC students to find nearby restaurants, study spots, and campus resources.</p><p><small>Next.js · OpenStreetMap · Tailwind CSS</small></p><p><a class="raised launch" href="https://whats-near-me.vercel.app/">Launch ↗</a> <a href="https://github.com/hhdning21/whats-near-me">View source on GitHub ↗</a></p><p><a data-photo-route href="#post-nearby">View photo post ↗</a></p></div></template>
+<template id="asl-doc"><div class="document"><p><small>PROJECT 02 / COMPUTER VISION</small></p><h3>ASL Translator</h3><p>A webcam-based experiment that recognizes American Sign Language gestures using MediaPipe hand landmarks and a random forest classifier.</p><p><small>Python · MediaPipe · scikit-learn</small></p><p><a href="https://github.com/hhdning21/ASL-translator">View source on GitHub ↗</a></p><p><a data-photo-route href="#post-asl">View photo post ↗</a></p></div></template>
+<template id="furry-doc"><div class="document"><p><small>PROJECT 03 / AUDIO &amp; INTERACTION</small></p><h3>Furry Sound</h3><p>A music visualizer and four-lane rhythm game with visual beat cues, a high-contrast mode, and keyboard or touch controls.</p><p><small>JavaScript · Web Audio API</small></p><p><a class="raised launch" href="https://www.furrysound.tech/">Play ↗</a> <a href="https://github.com/hhdning21/furry-sound">View source on GitHub ↗</a></p><p><a data-photo-route href="#post-furry">View photo post ↗</a></p></div></template>
+<template id="pet-adopter-doc"><div class="document"><p><small>PROJECT 04 / DESKTOP APP</small></p><h3>Pet Adaptation App</h3><p>A Java desktop app for browsing pets available for adoption, submitting applications, and reporting stray animals. Adopters can record their pets’ stories, and the app saves data locally as JSON.</p><p><small>Java · JSON</small></p><p><a href="https://github.com/hhdning21/pet_adoption_app">View source on GitHub ↗</a></p><p><a data-photo-route href="#post-pet-adopter">View photo post ↗</a></p></div></template>
+<template id="tok-doc">
+<div class="document">
+<p><small>PROJECT 05 / HARDWARE PROTOTYPE</small></p>
+<h3>TOK</h3>
+<p>An AI token usage tracker prototype that puts token counts on a physical display. A web dashboard shows live draft and session totals alongside a pixel mascot.</p>
+<figure class="tok-media">
+<video controls playsinline preload="none" poster="images/tok-hardware.jpg" aria-label="TOK prototype demo">
+<source src="images/tok-demo.mp4" type="video/mp4">
+</video>
+<figcaption>Prototype demo · <a href="images/tok-demo.mp4">Open video ↗</a></figcaption>
+</figure>
+<p><a data-photo-route href="#post-tok">View prototype photos ↗</a></p>
+</div>
+</template>
+<template id="tok-photos">
+<figure class="tok-media"><img src="images/tok-display.jpg" alt="Breadboard display showing the TOK mascot and session token count" loading="lazy"><figcaption>Token count on the hardware display</figcaption></figure>
+<figure class="tok-media"><img src="images/tok-dashboard.jpg" alt="TOK’s web dashboard showing the pixel mascot and a live draft token count" loading="lazy"><figcaption>Live draft view in the web dashboard</figcaption></figure>
+</template>
 </body>
 </html>

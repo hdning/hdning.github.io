@@ -1,5 +1,10 @@
 const desktop = document.querySelector('#desktop');
 const taskbar = document.querySelector('#tasks');
+const soundToggle = document.querySelector('#sound-toggle');
+const otter = document.querySelector('#otter');
+let audio;
+let soundEnabled = false;
+let lastOtterTap = -Infinity;
 const start = document.querySelector('#start');
 const startMenu = document.querySelector('#start-menu');
 const popup = document.querySelector('#popup');
@@ -15,15 +20,18 @@ try {
 }
 
 const entries = {
-  work: {title:'Selected Project', icon:'folder', path:'C:\\Portfolio\\Selected Project', summary:'Open a file to view project notes and links.', files:['nearby','asl','furry','pet-adopter']},
+  work: {title:'Selected Project', icon:'folder', path:'C:\\Portfolio\\Selected Project', summary:'Open a file to view project notes and links.', files:['nearby','asl','furry','pet-adopter','tok']},
   computer: {title:'My Computer', icon:'computer', path:'C:\\Portfolio', summary:'Browse the project folder and personal documents.', files:['work','about','contact']},
   nearby: {title:'What’s Near Me', file:'01 What’s Near Me', icon:'artwork', type:'Campus discovery', category:'apps'},
   asl: {title:'ASL Translator', file:'02 ASL Translator', icon:'artwork', type:'Computer vision', category:'lab'},
   furry: {title:'Furry Sound', file:'03 Furry Sound', icon:'artwork', type:'Audio & interaction', category:'lab'},
+  tok: {title:'TOK', file:'05 TOK', icon:'artwork', type:'Hardware prototype', category:'lab'},
   'pet-adopter': {title:'Pet Adaptation App', file:'04 Pet Adaptation App', icon:'artwork', type:'Desktop app', category:'apps'},
   about: {title:'About Me.txt', icon:'note', type:'Text document'},
   contact: {title:'Contact', icon:'mail', type:'Contact card'},
   settings: {title:'Display Properties', icon:'computer'},
+  'otter-desk': {title:'Otter’s Desk', icon:'shell'},
+  instagram: {title:'Instagram.exe', icon:'instagram'},
   terminal: {title:'MS-DOS Prompt', icon:'terminal'},
   help: {title:'Desktop Help', icon:'note'}
 };
@@ -91,10 +99,16 @@ function maximize(frame) {
   control.title = max ? 'Restore' : 'Maximize';
   control.setAttribute('aria-label',control.title);
 }
+function windowPosition(node, x, y) {
+  return [
+    Math.max(0, Math.min(x,desktop.clientWidth - node.offsetWidth)),
+    Math.max(0, Math.min(y,desktop.clientHeight - node.offsetHeight))
+  ];
+}
 function place(frame, x, y) {
-  const {clientWidth:width,clientHeight:height} = desktop;
-  frame.node.style.left = Math.max(0, Math.min(x,width - frame.node.offsetWidth)) + 'px';
-  frame.node.style.top = Math.max(0, Math.min(y,height - frame.node.offsetHeight)) + 'px';
+  const [left, top] = windowPosition(frame.node,x,y);
+  frame.node.style.left = left + 'px';
+  frame.node.style.top = top + 'px';
 }
 function buildExplorer(entry) {
   const content = fragment('explorer');
@@ -125,6 +139,15 @@ function selectProject(frame, id) {
   const sidebar = frame.node.querySelector('.sidebar');
   const entry = id ? entries[id] : entries.work;
   sidebar.querySelector('use').setAttribute('href','#'+(id ? 'preview-'+id : entry.icon));
+  const photo = sidebar.querySelector('.preview-image');
+  const screenshot = photo.querySelector('img');
+  const image = projectScreenshots[id];
+  screenshot.hidden = !image;
+  photo.querySelector('svg').toggleAttribute('hidden',Boolean(image));
+  if (image) screenshot.src = image;
+  else screenshot.removeAttribute('src');
+  if (id) photo.href = '#post-'+id;
+  else photo.removeAttribute('href');
   sidebar.querySelector('h1').textContent = entry.title;
   sidebar.querySelector('p').textContent = id
     ? document.getElementById(id+'-doc').content.querySelector('h3 + p').textContent
@@ -144,6 +167,7 @@ function openFrame(id) {
   }
   const entry = entries[id];
   const node = fragment('frame').firstElementChild;
+  if (id === 'instagram') node.classList.add('instagram-window');
   const title = node.querySelector('h2');
   title.textContent = entry.title + (entry.icon === 'artwork' ? ' — Project Viewer' : '');
   title.id = 'title-' + id;
@@ -157,6 +181,8 @@ function openFrame(id) {
   frames.set(id,frame);
   taskbar.append(task);
   desktop.append(node);
+  if (id === 'otter-desk') node.querySelector('[data-splash]').append(otter.querySelector('svg').cloneNode(true));
+  playSound('window');
   if (id === 'terminal') setupTerminal(frame);
   const narrow = matchMedia('(max-width: 720px), (max-height: 460px)').matches;
   const margin = narrow ? 7 : 118;
@@ -164,7 +190,7 @@ function openFrame(id) {
   const explorer = Boolean(entry.files);
   const project = entry.icon === 'artwork';
   const width = explorer ? 720 : project || id === 'terminal' ? 565 : 435;
-  const height = explorer ? 399 : project ? 460 : id === 'terminal' ? 330 : 242;
+  const height = id === 'instagram' ? 690 : explorer ? 399 : project ? 460 : id === 'terminal' || id === 'otter-desk' ? 330 : 242;
   node.style.width = Math.min(width,desktop.clientWidth - margin - 7) + 'px';
   node.style.height = Math.max(155,Math.min(height,desktop.clientHeight - top - 9)) + 'px';
   const offset = ((frames.size-1)%5)*23;
@@ -172,6 +198,99 @@ function openFrame(id) {
   if (id === 'settings') updateTheme(theme);
   focusFrame(frame,true);
 }
+const projectScreenshots = {
+  tok: 'images/tok-hardware.jpg',
+  furry: 'images/furrysound-rhythm.jpg',
+  'furry-accessible': 'images/furrysound-accessible.jpg',
+  'furry-spectrum': 'images/furrysound-spectrum.jpg',
+  'furry-water': 'images/furrysound-water.jpg'
+};
+
+const snapshots = {
+  'furry-accessible': {title:'Furry Sound · Accessible Rhythm', caption:'Color and shape translate percussion into visual cues.', project:'furry'},
+  'furry-spectrum': {title:'Furry Sound · Rhythm Pulse Wall', caption:'Frequency bars react to the music in real time.', project:'furry'},
+  'furry-water': {title:'Furry Sound · Resonance Water', caption:'Expanding rings make the beat visible.', project:'furry'},
+  evening: {title:'Evening colors', caption:'A tiny pixel study in dusk colors.'},
+  'desk-note': {title:'A note from the desk', caption:'A little paper-and-pencil doodle.'}
+};
+
+function photoLink(label, hash) {
+  const link = document.createElement('a');
+  link.textContent = label;
+  link.href = '#'+hash;
+  link.dataset.photoRoute = '';
+  return link;
+}
+
+function photoArt(id, title) {
+  const source = projectScreenshots[id];
+  if (!source) return icon('preview-'+id);
+  const image = document.createElement('img');
+  image.src = source;
+  image.alt = title;
+  return image;
+}
+
+function showPhotos(id, projectsOnly = false) {
+  openFrame('instagram');
+  const app = frames.get('instagram').node.querySelector('.photo-app');
+  const wall = app.querySelector('.photo-wall');
+  app.querySelector('.photo-profile').hidden = Boolean(id);
+  for (const link of app.querySelectorAll('.photo-nav a')) {
+    const current = !id && link.hash === (projectsOnly ? '#instagram-projects' : '#instagram');
+    if (current) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  const content = wall.querySelector('.photo-content');
+  const posts = ['tok','furry','nearby','evening','furry-water','asl','furry-spectrum','pet-adopter','furry-accessible'];
+  content.replaceChildren();
+  wall.scrollTop = 0;
+  if (!id) {
+    const grid = document.createElement('div');
+    grid.className = 'photo-grid';
+    for (const key of posts) {
+      if (projectsOnly && !entries.work.files.includes(key) && !snapshots[key]?.project) continue;
+      const title = (snapshots[key] ?? entries[key]).title;
+      const link = photoLink('', 'post-'+key);
+      link.setAttribute('aria-label',title);
+      link.title = title;
+      link.append(photoArt(key,''));
+      grid.append(link);
+    }
+    content.append(grid);
+    grid.querySelector('a').focus({preventScroll:true});
+    return;
+  }
+  const post = snapshots[id] ?? entries[id];
+  const projectId = post.project ?? (entries.work.files.includes(id) ? id : null);
+  const back = photoLink('← All posts','instagram');
+  const image = photoArt(id,id === 'tok' ? 'TOK breadboard prototype with a lit token counter' : post.title);
+  image.classList.add('post-image');
+  const title = document.createElement('h2');
+  title.textContent = post.title;
+  const caption = document.createElement('p');
+  caption.textContent = post.caption
+    ?? document.getElementById(id+'-doc').content.querySelector('h3 + p').textContent;
+  const author = document.createElement('div');
+  author.className = 'photo-author';
+  author.append(icon('shell'),'@hhdning21');
+  content.append(back,author,image,title,caption);
+  if (id === 'tok') content.append(fragment('tok-photos'));
+  if (projectId) {
+    const open = button('Open project','open',projectId);
+    open.className = 'raised preview-open';
+    content.append(open);
+  }
+  if (projectId === 'furry') {
+    const source = document.createElement('a');
+    source.href = 'https://devpost.com/software/furrysound';
+    source.className = 'post-source';
+    source.textContent = 'View on Devpost ↗';
+    content.append(source);
+  }
+  back.focus({preventScroll:true});
+}
+
 function setupTerminal(frame) {
   const terminal = frame.node.querySelector('.terminal');
   const log = terminal.querySelector('.terminal-log');
@@ -193,9 +312,10 @@ function setupTerminal(frame) {
     about: ['Open About Me.txt', () => openFrame('about')],
     contact: ['Open Contact', () => openFrame('contact')],
     otter: ['Make the sea otter splash', () => {
-      document.getElementById('otter').click();
+      splash(otter);
       print('Splash!');
     }],
+    desk: ['Open Otter’s Desk', () => openFrame('otter-desk')],
     cls: ['Clear the screen', () => log.replaceChildren()],
     exit: ['Close this terminal', () => closeFrame(frame)]
   };
@@ -228,6 +348,57 @@ function setupTerminal(frame) {
     input.setSelectionRange(input.value.length,input.value.length);
   });
 }
+function toggleSound() {
+  if (!soundEnabled && !audio) {
+    const Audio = window.AudioContext ?? window.webkitAudioContext;
+    if (!Audio) {
+      soundToggle.title = 'Sound effects unavailable';
+      return;
+    }
+    audio = new Audio();
+  }
+  soundEnabled = !soundEnabled;
+  soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+  soundToggle.title = soundEnabled ? 'Sound effects on' : 'Sound effects off';
+  if (soundEnabled) playSound('window');
+}
+
+async function playSound(effect) {
+  if (!soundEnabled) return;
+  try {
+    if (audio.state === 'suspended') await audio.resume();
+    if (!soundEnabled || audio.state !== 'running') return;
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    const water = effect === 'water';
+    const duration = water ? .19 : .085;
+    tone.type = water ? 'sine' : 'triangle';
+    tone.frequency.setValueAtTime(water ? 680 : 440, now);
+    tone.frequency.exponentialRampToValueAtTime(water ? 240 : 690, now + duration);
+    volume.gain.setValueAtTime(.001, now);
+    volume.gain.exponentialRampToValueAtTime(water ? .12 : .055, now + .014);
+    volume.gain.exponentialRampToValueAtTime(.001, now + duration);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + duration);
+  } catch {
+    // Browser audio may be unavailable even after a gesture.
+  }
+}
+
+function splash(target) {
+  playSound('water');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const [index, ring] of [...target.querySelectorAll('.otter-ripple')].entries()) {
+    for (const animation of ring.getAnimations()) animation.cancel();
+    ring.animate([
+      {opacity: .75, transform: reducedMotion ? 'none' : 'scale(.72)'},
+      {opacity: 0, transform: reducedMotion ? 'none' : 'scale(1.22)'}
+    ], {duration: 950, delay: index * 180, easing: 'ease-out'});
+  }
+}
+
 function setView(frame, mode) {
   frame.node.querySelector('.files').classList.toggle('list',mode === 'list');
   for (const toggle of frame.node.querySelectorAll('.toolbar [data-view]')) {
@@ -283,21 +454,26 @@ function resetDesktop() {
 let drag = null;
 desktop.addEventListener('pointerdown', event => {
   const node = event.target.closest('.window');
-  if (!node || event.button !== 0) return;
+  if (!node || event.button !== 0 || !event.isPrimary) return;
   const frame = [...frames.values()].find(item => item.node === node);
   focusFrame(frame);
   const bar = event.target.closest('.titlebar');
   if (!bar || event.target.closest('button') || node.classList.contains('max')) return;
-  drag = {frame,x:event.clientX-node.offsetLeft,y:event.clientY-node.offsetTop};
+  drag = {frame, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY,
+    left:node.offsetLeft, top:node.offsetTop};
   bar.setPointerCapture(event.pointerId);
 });
 desktop.addEventListener('pointermove', event => {
-  if (drag) place(drag.frame,event.clientX-drag.x,event.clientY-drag.y);
+  if (!drag || event.pointerId !== drag.pointerId) return;
+  place(drag.frame,drag.left+event.clientX-drag.startX,drag.top+event.clientY-drag.startY);
 });
 for (const name of ['pointerup','pointercancel','lostpointercapture']) {
-  desktop.addEventListener(name,()=>{drag = null});
+  desktop.addEventListener(name,event => {
+    if (event.pointerId === drag?.pointerId) drag = null;
+  });
 }
 desktop.addEventListener('dblclick',event => {
+  if (event.target.closest('#otter')) openFrame('otter-desk');
   const file = event.target.closest('[data-preview]');
   if (file) openFrame(file.dataset.preview);
   const bar = event.target.closest('.titlebar');
@@ -314,6 +490,12 @@ document.addEventListener('focusin',event => {
   if (frame && frame !== active) focusFrame(frame);
 });
 document.addEventListener('click',event => {
+  const route = event.target.closest('a[data-photo-route][href]');
+  if (route && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    openRoute(route.hash.slice(1));
+    return;
+  }
   const target = event.target.closest('button');
   if (!target) {
     if (!event.target.closest('.start-menu,.popup')) closeMenus();
@@ -357,7 +539,8 @@ document.addEventListener('click',event => {
     if (target.dataset.preview && event.detail > 0 && event.pointerType !== 'touch'
         && matchMedia('(pointer: fine)').matches && frame.node.querySelector('.sidebar').offsetWidth) {
       selectProject(frame,target.dataset.preview);
-    } else if (open) openFrame(open);
+    } else if (open === 'instagram') showPhotos();
+    else if (open) openFrame(open);
     else if (target.dataset.notepad && frame?.id === 'about') {
       const paper = frame.node.querySelector('.notepad');
       if (target.dataset.notepad === 'wrap') paper.classList.toggle('nowrap');
@@ -387,14 +570,15 @@ document.addEventListener('click',event => {
     else if (target.hasAttribute('data-toggle-theme')) {
       updateTheme(theme === 'dark' ? 'light' : 'dark');
       start.focus();
-    } else if (target.id === 'otter') {
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      for (const [index, ring] of [...target.querySelectorAll('.otter-ripple')].entries()) {
-        for (const animation of ring.getAnimations()) animation.cancel();
-        ring.animate([
-          {opacity: .75, transform: reducedMotion ? 'none' : 'scale(.72)'},
-          {opacity: 0, transform: reducedMotion ? 'none' : 'scale(1.22)'}
-        ], {duration: 950, delay: index * 180, easing: 'ease-out'});
+    } else if (target === soundToggle) toggleSound();
+    else if (target.hasAttribute('data-splash')) splash(target);
+    else if (target === otter) {
+      splash(otter);
+      if (event.detail === 0) openFrame('otter-desk');
+      if (event.pointerType === 'touch') {
+        const now = performance.now();
+        if (now - lastOtterTap < 420) openFrame('otter-desk');
+        lastOtterTap = now;
       }
     }
     else if (target.hasAttribute('data-reset')) resetDesktop();
@@ -406,7 +590,13 @@ document.addEventListener('click',event => {
   }
 });
 document.addEventListener('keydown',event => {
-  if (event.key !== 'Escape' || (startMenu.hidden && popup.hidden)) return;
+  if (event.key !== 'Escape') return;
+  if (drag) {
+    place(drag.frame,drag.left,drag.top);
+    drag = null;
+    return;
+  }
+  if (startMenu.hidden && popup.hidden) return;
   const trigger = menuTrigger ?? start;
   closeMenus();
   trigger.focus();
@@ -426,9 +616,23 @@ function tick() {
 updateTheme(theme);
 tick();
 setInterval(tick,10000);
-function openFromHash() {
-  const id = location.hash.slice(1);
+function openRoute(id) {
+  if (id === 'instagram' || id === 'instagram-projects') {
+    showPhotos(null,id === 'instagram-projects');
+    return;
+  }
+  if (id.startsWith('post-')) {
+    const key = id.slice(5);
+    if (Object.hasOwn(snapshots,key) || entries.work.files.includes(key)) {
+      showPhotos(key);
+      return;
+    }
+  }
   openFrame(['work','about','contact','terminal',...entries.work.files].includes(id) ? id : 'work');
 }
-window.addEventListener('hashchange',openFromHash);
-openFromHash();
+window.addEventListener('hashchange',() => openRoute(location.hash.slice(1)));
+const initialRoute = location.hash.slice(1);
+if (initialRoute === 'instagram' || initialRoute === 'instagram-projects') {
+  history.replaceState(history.state,'',location.href.split('#')[0]);
+  openFrame('work');
+} else openRoute(initialRoute);
